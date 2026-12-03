@@ -1,9 +1,9 @@
 ---
 name: graph
-description: Makes a minimal line-graph animation for a reel. A smooth black line draws itself on white (or white on black) while one big number counts up with the tip, then lands on the final value. Use when the user runs /graph or asks for a growth chart, a "0 to 100K" number animation or an animated stat.
+description: Makes a minimal line-graph animation for a reel. A smooth black line draws itself on white (or white on black) while one big number counts up with the tip, then lands on the final value. Use when the user invokes this skill or asks for a growth chart, a "0 to 100K" number animation or an animated stat.
 ---
 
-# /graph
+# graph
 
 ```
 ┌──────────────────────┐
@@ -18,9 +18,9 @@ description: Makes a minimal line-graph animation for a reel. A smooth black lin
 ```
 
 ## First use
-This skill's folder is the "Base directory" Claude Code shows when it loads it.
+Use the absolute path to the directory containing this SKILL.md. Resolve symlinks before locating the shared kit or sibling skills.
 ```bash
-SKILL_DIR="<base directory of this skill>"
+SKILL_DIR=$(cd "<directory containing this SKILL.md>" && pwd -P)
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
 [ -s "$KIT/vendor/gsap.min.js" ] || bash "$KIT/setup.sh"
 ```

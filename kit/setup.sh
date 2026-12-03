@@ -13,14 +13,19 @@ PY=$(command -v python3) || { echo "python3 is missing"; exit 1; }
 "$PY" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' || { echo "python 3.9+ is needed"; exit 1; }
 
 say "installing three.js and Playwright into kit/node_modules"
-(cd "$KIT" && npm install --silent --no-audit --no-fund)
-say "installing Playwright's Chromium (the /zach-d-films and /stick-figure engines render with it)"
-(cd "$KIT" && npx --yes playwright install chromium >/dev/null)
+(cd "$KIT" && npm ci --no-audit --no-fund)
+if [ -n "${CHROME:-}" ]; then
+  [ -x "$CHROME" ] || { echo "CHROME must point to a Chromium executable"; exit 1; }
+else
+  say "installing Playwright's Chromium"
+  (cd "$KIT" && npx --yes playwright install chromium >/dev/null)
+fi
 
 mkdir -p "$KIT/vendor"
 if [ ! -s "$KIT/vendor/gsap.min.js" ]; then
   say "fetching GSAP"
-  curl -fsSL https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js -o "$KIT/vendor/gsap.min.js"
+  curl -fsSL https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js -o "$KIT/vendor/gsap.min.js.tmp"
+  mv "$KIT/vendor/gsap.min.js.tmp" "$KIT/vendor/gsap.min.js"
 fi
 
 say "warming up HyperFrames (first run downloads it)"

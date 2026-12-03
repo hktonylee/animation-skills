@@ -1,9 +1,9 @@
 ---
 name: dan-koe
-description: Makes Dan Koe style minimal black-and-white line art for a reel. One white dot on pure black grows into a hairline tree that splits in two at every step, the tips light up, a pulse ring and sparks go off, and one quiet lowercase line swaps to a second. Use when the user runs /dan-koe or asks for Dan Koe style visuals, calm black and white motion graphics about choices, habits or compounding, or line art with one moving dot.
+description: Makes Dan Koe style minimal black-and-white line art for a reel. One white dot on pure black grows into a hairline tree that splits in two at every step, the tips light up, a pulse ring and sparks go off, and one quiet lowercase line swaps to a second. Use when the user invokes this skill or asks for Dan Koe style visuals, calm black and white motion graphics about choices, habits or compounding, or line art with one moving dot.
 ---
 
-# /dan-koe
+# dan-koe
 
 ```
 ┌──────────────────────┐
@@ -17,9 +17,9 @@ description: Makes Dan Koe style minimal black-and-white line art for a reel. On
 ```
 
 ## First use
-This skill's folder is the "Base directory" Claude Code shows when it loads it.
+Use the absolute path to the directory containing this SKILL.md. Resolve symlinks before locating the shared kit or sibling skills.
 ```bash
-SKILL_DIR="<base directory of this skill>"
+SKILL_DIR=$(cd "<directory containing this SKILL.md>" && pwd -P)
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
 [ -s "$KIT/vendor/gsap.min.js" ] || bash "$KIT/setup.sh"
 ```
@@ -45,5 +45,5 @@ Needs ffmpeg and Node.
 ## Taste
 - Quiet and plain. Lowercase, no emojis, no bold, no exclamation marks.
 - The idea should be about one thing turning into many (choices, habits, compounding), because the picture is one dot becoming a tree.
-- For another motif, copy `template.html` and change the shapes, or use `/minimalistic-graphics` for the steps. Keep the rules: pure black, hairline white strokes, solid white dots, one line of text.
+- For another motif, copy `template.html` and change the shapes, or use `$minimalistic-graphics` for the steps. Keep the rules: pure black, hairline white strokes, solid white dots, one line of text.
 - Named after the style of Dan Koe's videos; not affiliated with him.

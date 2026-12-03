@@ -5,6 +5,7 @@ kit/models/
 kit/.venv/
 __pycache__/
 .work/
+/.agents/skills/
 *.snaps/
 .env
 .DS_Store
