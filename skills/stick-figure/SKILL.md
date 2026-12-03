@@ -1,9 +1,9 @@
 ---
 name: stick-figure
-description: Makes a code-animated stick-figure explainer reel (9:16, 30 to 45 s) from a question or topic. A bright cartoon world with thick outlines, stick people with big white heads and faces, constant camera motion, whip transitions, 1 to 2 word captions, a playful underscore and cartoon sound effects, all generated in code and timed to the voiceover word by word. Use when the user runs /stick-figure or asks for a stick-figure, stickman or cartoon "what if" explainer.
+description: Makes a code-animated stick-figure explainer reel (9:16, 30 to 45 s) from a question or topic. A bright cartoon world with thick outlines, stick people with big white heads and faces, constant camera motion, whip transitions, 1 to 2 word captions, a playful underscore and cartoon sound effects, all generated in code and timed to the voiceover word by word. Use when the user invokes this skill or asks for a stick-figure, stickman or cartoon "what if" explainer.
 ---
 
-# /stick-figure
+# stick-figure
 
 ```
 ┌──────────────────────┐
@@ -18,9 +18,9 @@ description: Makes a code-animated stick-figure explainer reel (9:16, 30 to 45 s
 A worked example comes with it: `engine/template` is a finished 37 s reel, "What if pirate eye patches had nothing to do with missing eyes?"
 
 ## First use
-This skill's folder is the "Base directory" Claude Code shows when it loads it.
+Use the absolute path to the directory containing this SKILL.md. Resolve symlinks before locating the shared kit or sibling skills.
 ```bash
-SKILL_DIR="<base directory of this skill>"
+SKILL_DIR=$(cd "<directory containing this SKILL.md>" && pwd -P)
 ENGINE="$SKILL_DIR/engine"
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
 [ -x "$KIT/.venv/bin/python" ] && [ -d "$KIT/models" ] || bash "$KIT/setup.sh" --voice   # ~1 GB of voice models, once

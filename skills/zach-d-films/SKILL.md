@@ -1,9 +1,9 @@
 ---
 name: zach-d-films
-description: Makes a 3D cartoon "what if" explainer short (9:16) in the style of Zack D. Films-type videos, entirely in code with three.js. Procedural cartoon people, props and effects, a blue studio sky, slow-motion impacts, a red force-ripple overlay, quick whip cuts and 1 to 3 word captions timed to the voiceover. Use when the user runs /zach-d-films or asks for a 3D cartoon explainer, a "could X stop Y" or "what if" short with characters and props.
+description: Makes a 3D cartoon "what if" explainer short (9:16) in the style of Zack D. Films-type videos, entirely in code with three.js. Procedural cartoon people, props and effects, a blue studio sky, slow-motion impacts, a red force-ripple overlay, quick whip cuts and 1 to 3 word captions timed to the voiceover. Use when the user invokes this skill or asks for a 3D cartoon explainer, a "could X stop Y" or "what if" short with characters and props.
 ---
 
-# /zach-d-films
+# zach-d-films
 
 ```
 ┌──────────────────────┐
@@ -18,9 +18,9 @@ description: Makes a 3D cartoon "what if" explainer short (9:16) in the style of
 A worked example comes with it: `engine/` is a finished 29.5 s short, "Could ancient armour stop a bullet?" (9 shots: a gun shot, a slow-motion bullet flattening on a vest, a sword on chain mail, a mace on plate with a red ripple, an archer, an arrow and a scream, a bullet through two stands). It ships without its voiceover, so you bring a voice. Not affiliated with Zack D. Films; "the style" means the format: a question, a misconception, a "But" twist, building examples and a payoff.
 
 ## First use
-This skill's folder is the "Base directory" Claude Code shows when it loads it.
+Use the absolute path to the directory containing this SKILL.md. Resolve symlinks before locating the shared kit or sibling skills.
 ```bash
-SKILL_DIR="<base directory of this skill>"
+SKILL_DIR=$(cd "<directory containing this SKILL.md>" && pwd -P)
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
 [ -d "$KIT/node_modules/playwright" ] || bash "$KIT/setup.sh"
 [ -x "$KIT/.venv/bin/python" ] && [ -d "$KIT/models" ] || bash "$KIT/setup.sh" --voice   # word timings + free voice, ~1 GB once

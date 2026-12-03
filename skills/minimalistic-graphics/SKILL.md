@@ -1,9 +1,9 @@
 ---
 name: minimalistic-graphics
-description: Makes a minimal black-and-white line-art animation for a reel. Thin outlined steps rise one by one, a white dot hops up them, and at the top an orbit draws around it and a short second line swaps in. One quiet lowercase line of text on top. Use when the user runs /minimalistic-graphics or asks for simple black and white motion graphics, a calm self-improvement visual or line art with one moving dot.
+description: Makes a minimal black-and-white line-art animation for a reel. Thin outlined steps rise one by one, a white dot hops up them, and at the top an orbit draws around it and a short second line swaps in. One quiet lowercase line of text on top. Use when the user invokes this skill or asks for simple black and white motion graphics, a calm self-improvement visual or line art with one moving dot.
 ---
 
-# /minimalistic-graphics
+# minimalistic-graphics
 
 ```
 ┌──────────────────────┐
@@ -17,9 +17,9 @@ description: Makes a minimal black-and-white line-art animation for a reel. Thin
 ```
 
 ## First use
-This skill's folder is the "Base directory" Claude Code shows when it loads it.
+Use the absolute path to the directory containing this SKILL.md. Resolve symlinks before locating the shared kit or sibling skills.
 ```bash
-SKILL_DIR="<base directory of this skill>"
+SKILL_DIR=$(cd "<directory containing this SKILL.md>" && pwd -P)
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
 [ -s "$KIT/vendor/gsap.min.js" ] || bash "$KIT/setup.sh"
 ```

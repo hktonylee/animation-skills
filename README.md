@@ -1,6 +1,6 @@
-# Claude animation skills
+# Animation skills for Codex and Claude Code
 
-Skills for Claude Code that make animations for reels, with no footage needed. You type `/map-route home to the gym, 2.8 km` and Claude writes the spec, renders the animation on your own computer and checks it against Instagram's safe area.
+These skills make reel animations from a prompt. Ask for a map route, an animated graph, or a cartoon explainer. The agent writes the spec, renders the animation, and checks the result against Instagram's safe area.
 
 ![The six skills, one frame each](docs/skills.jpg)
 
@@ -31,7 +31,25 @@ See them moving: **[novitckii.com/resources/animation-styles](https://novitckii.
 
 ## Install
 
-You need macOS or Linux with **ffmpeg**, **Node.js 18+** and **Python 3.9+**.
+You need macOS or Linux with **ffmpeg**, **Node.js 22+** and **Python 3.9+**.
+
+### Codex
+
+Run this from the repository checkout:
+
+```bash
+./install.sh --codex
+```
+
+Open Codex in the repository and use `$graph`, `$map-route`, or any other skill name listed below with a `$` prefix. Use `/skills` in the CLI to browse installed skills. The installer links the skills in the checkout's `.agents/skills/` directory. Keep the checkout in place so the links can reach the shared rendering kit.
+
+To use the skills from other projects, run `CODEX_SKILLS_DIR="$HOME/.agents/skills" ./install.sh --codex`. Add `--voice` after `--codex` to install the voice and word-timing models.
+
+```text
+$graph Animate monthly followers from 1,200 to 3,400 using these values: 1200, 2100, 3400.
+```
+
+### Claude Code
 
 ```bash
 brew install ffmpeg node        # if you don't have them

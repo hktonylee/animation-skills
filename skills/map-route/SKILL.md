@@ -1,9 +1,9 @@
 ---
 name: map-route
-description: Makes a 3D map animation for a reel. A clean white city with parks and a river, a coloured route that draws itself from start to destination while the camera follows, a red pin that drops with a bounce, an ETA card that counts down and a destination card. Use when the user runs /map-route or asks for an animated route, a "from A to B" map, a journey or a commute animation.
+description: Makes a 3D map animation for a reel. A clean white city with parks and a river, a coloured route that draws itself from start to destination while the camera follows, a red pin that drops with a bounce, an ETA card that counts down and a destination card. Use when the user invokes this skill or asks for an animated route, a "from A to B" map, a journey or a commute animation.
 ---
 
-# /map-route
+# map-route
 
 ```
 ┌──────────────────────┐
@@ -16,9 +16,9 @@ description: Makes a 3D map animation for a reel. A clean white city with parks 
 ```
 
 ## First use
-This skill's folder is the "Base directory" Claude Code shows when it loads it.
+Use the absolute path to the directory containing this SKILL.md. Resolve symlinks before locating the shared kit or sibling skills.
 ```bash
-SKILL_DIR="<base directory of this skill>"
+SKILL_DIR=$(cd "<directory containing this SKILL.md>" && pwd -P)
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
 [ -s "$KIT/node_modules/three/build/three.module.js" ] || bash "$KIT/setup.sh"
 ```
